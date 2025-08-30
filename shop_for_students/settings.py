@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'store.apps.StoreConfig',
-    'users.apps.UserseConfig',
+    'users.apps.UsersConfig',
 ]
 
 MIDDLEWARE = [
@@ -52,13 +52,14 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'student_shop.urls'
+ROOT_URLCONF = 'shop_for_students.urls'
 
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [
             BASE_DIR / 'template',
+            BASE_DIR / 'user/template',
             BASE_DIR / 'store/template',
             ],
         'APP_DIRS': True,
@@ -73,7 +74,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'student_shop.wsgi.application'
+WSGI_APPLICATION = 'shop_for_students.wsgi.application'
 
 
 # Database
@@ -82,9 +83,9 @@ WSGI_APPLICATION = 'student_shop.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'student_shop',  # Название базы данных
+        'NAME': 'shop',  # Название базы данных
         'USER': 'postgres',  # Имя пользователя
-        'PASSWORD': 'Crbafyz',  # Пароль
+        'PASSWORD': 'Crba',  # Пароль
         'HOST': 'localhost',
         'PORT': '5432',
     }

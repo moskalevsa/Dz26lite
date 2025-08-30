@@ -1,0 +1,14 @@
+{% extends "users/base.html" %}
+{% block title %}Вхол на сайт{% endblock %}
+{% block content %}
+<section>
+    <h2>Представьтесь пожалуйста</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Войти</button>
+    </form>
+    <p><a href="{% url 'users:main' %} ">Главная страница</a></p>
+</section>
+{% endblock %}
+

@@ -2,14 +2,23 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from .models import Product, CartItem
 from django.db.models import F, Sum
+from django.views.generic import ListView, CreateView,   TemplateView
 
-def product_list(request):
+class PruductMainView(TemplateView):
+    template_name = "store/main.html"
+
+class ProductListView(ListView):
+    model = Product
     products = Product.objects.all()
-    return render(request, 'store/product_list.html', {'products': products})
+    template_name = 'store/product_list.html'
+    context_object_name = 'products'
 
-def cart(request):
+class CartView(ListView):
+    model = CartItem
     cart_items = CartItem.objects.all()
-    return render(request, 'store/cart.html', {'cart_items': cart_items})
+    emplate_name = 'store/cart.html'
+    total_price = cart_items.aggregate(total=Sum(F('quantity') * F('product__price')))['total']
+    context = {'cart_items': cart_items, 'total_price': total_price}
 
 def add_to_cart(request, product_id):
     if request.method == "POST":

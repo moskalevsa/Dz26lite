@@ -1,0 +1,15 @@
+{% extends "users/base.html" %}
+{% block content %}
+<section>
+    <header>
+        <h1>Магазин домашняя страница </h1>
+    </header>
+    <p><a href="{% url 'users:login'%} ">Войти</a></p>
+    <p><a href="{% url 'users:registr'%} ">Регистрация</a></p>
+</section>
+<section id="thought">
+    <nav>
+        <p><a href="{% url 'store:mainproducts' %}">Товары</a></p>
+    </nav>
+</section>
+{% endblock %}

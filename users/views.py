@@ -3,8 +3,8 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
-from users.forms import RegistrationForm, LoginForm, RoleForm
+from django.views.generic import ListView, CreateView,   TemplateView
+from users.forms import RegistrationForm, LoginForm
 from django.urls import reverse_lazy
 
 

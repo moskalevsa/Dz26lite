@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Магазин{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'users/css/styles.css' %}">
+</head>
+<body>
+{% block content %}{% endblock %}
+<section>
+    <footer>
+        <p>© 2025 Магазин</p>
+    </footer>
+</section>
+</body>
+</html>

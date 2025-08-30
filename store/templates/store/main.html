@@ -1,0 +1,16 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<section>
+    <header>
+        <h1>УВыбор товаров</h1>
+    </header>
+</section>
+<section id="thought">
+    <nav>
+        <p><a href="{% url 'store:product_list' %}">Товары</a></p>
+        <p><a href="{% url 'store:cart' %}">Корзина</a></p>
+        <p><a href="{% url 'users:main' %} ">Домашняя страница</a></p>
+    </nav>
+</section>
+{% endblock %}
