@@ -1,0 +1,25 @@
+{% extends "store/base.html" %}
+{% block title %}Товары{% endblock %}
+{% block content %}
+<header>
+    <div class="container">
+        <h1>Спиок товаров</h1>
+    </div>
+</header>
+<section id="products">
+    <div class="conteiner.">
+        <ul>
+            {% for product in products %}
+            <li><a href="{% url 'store:product_detail' product.pk %}">{{ product.name}}</a>
+                {% empty %}
+            <li>Нет доступных товаров.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+<section>
+    <nav class="container">
+        <p><a href="{% url 'store:mainproducts' %}">Товары</a></p>
+    </nav>
+</section>
+{% endblock %}

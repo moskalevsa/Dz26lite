@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from .models import Product, CartItem
 from django.db.models import F, Sum
-from django.views.generic import ListView, CreateView,   TemplateView
+from django.views.generic import ListView, CreateView, TemplateView, DetailView
 
 class PruductMainView(TemplateView):
     template_name = "store/main.html"
@@ -12,6 +12,11 @@ class ProductListView(ListView):
     products = Product.objects.all()
     template_name = 'store/product_list.html'
     context_object_name = 'products'
+
+class ProductDetailView(DetailView):
+    model = Product
+    template_name = 'store/product_detail.html'
+    context_object_name = 'product'
 
 class CartView(ListView):
     model = CartItem

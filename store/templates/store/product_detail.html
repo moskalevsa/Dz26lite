@@ -1,0 +1,20 @@
+
+{% extends "store/base.html" %}
+{% block title %}Описание товара{% endblock %}
+{% block content %}
+<header>
+    <h2>{{ product.name }}</h2>
+</header>
+<section id=proddet>
+    {% load static %}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" width="150">
+    <p>{{ product.description }}</p>
+    <p> Цена - {{product.price}} руб.</p>
+</section>
+<section>
+    <nav class="container">
+        <p><a href="{% url 'store:product_list' %}">Список товаров</a></p>
+    </nav>
+</section>
+{% endblock %}
+
