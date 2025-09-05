@@ -2,7 +2,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from .models import Product, CartItem
 from django.db.models import F, Sum
-from django.views.generic import ListView, CreateView, TemplateView, DetailView
+from django.views.generic import ListView, CreateView, TemplateView, DetailView, UpdateView, DeleteView
+from store.forms import ProductForm
+from django.urls import reverse_lazy
 
 class PruductMainView(TemplateView):
     template_name = "store/main.html"
@@ -18,12 +20,26 @@ class ProductDetailView(DetailView):
     template_name = 'store/product_detail.html'
     context_object_name = 'product'
 
+class ProductCreateView(CreateView):
+    model = Product
+    form_class = ProductForm
+    success_url = reverse_lazy('store:product_list')
+
+class ProductUpdateView(UpdateView):
+    model = Product
+    form_class = ProductForm
+    success_url = reverse_lazy('store:product_list')
+
+class ProductDeleteView(DeleteView):
+    pk_url_kwarg = 'pk'
+    queryset = Product.objects.all()
+    success_url = reverse_lazy('store:product_list')
+
 class CartView(ListView):
     model = CartItem
     cart_items = CartItem.objects.all()
-    emplate_name = 'store/cart.html'
-    total_price = cart_items.aggregate(total=Sum(F('quantity') * F('product__price')))['total']
-    context = {'cart_items': cart_items, 'total_price': total_price}
+    template_name = 'store/cart.html'
+    context = 'cart_items'
 
 def add_to_cart(request, product_id):
     if request.method == "POST":
@@ -32,14 +48,14 @@ def add_to_cart(request, product_id):
         if not created:
             cart_item.quantity += 1
             cart_item.save()
-        return redirect('cart')  # Перенаправляем пользователя на страницу корзины
+            return redirect('store:cart')  # Перенаправляем пользователя на страницу корзины
     return HttpResponse("Invalid request", status=400)
 
 def clear_cart(request):
     # Удаляем все элементы из корзины
     CartItem.objects.all().delete()
     # Перенаправляем обратно на страницу корзины
-    return redirect('cart')
+    return redirect('store:cart')
 
 def cart(request):
     cart_items = CartItem.objects.all()

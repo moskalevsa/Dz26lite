@@ -12,7 +12,13 @@
     <p> Цена - {{product.price}} руб.</p>
 </section>
 <section>
+    <form action="{% url 'store:add_to_cart' product.pk %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Добавить в корзину</button>
+    </form>
     <nav class="container">
+        <p><a href="{% url 'store:update_product' product.pk %}">Редактировать</a></p>
+        <p><a href="{% url 'store:delete_product' product.pk %}">Удалить</a></p>
         <p><a href="{% url 'store:product_list' %}">Список товаров</a></p>
     </nav>
 </section>

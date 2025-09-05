@@ -1,0 +1,15 @@
+{% extends "store/base.html" %}
+{% block title %}Удаление проекта{% endblock %}
+{% block content %}
+<section id=postform>
+    <div class="container">
+        <h3>Удалить {{ product.name }}?</h3>
+        <p>Вы уверены, что хотите удалить этот товар?</p>
+        <form method="post">
+            {% csrf_token %}
+            <p><button type="submit">Да, удалить</button></p>
+            <a href="{% url 'store:product_list' %}" >K списку товаров</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

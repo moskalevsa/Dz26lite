@@ -6,11 +6,23 @@
         <h1>Спиок товаров</h1>
     </div>
 </header>
+<section>
+    <p><a href="{% url 'store:create_product'%}">Добавить товар</a></p>
+</section>
 <section id="products">
-    <div class="conteiner.">
-        <ul>
-            {% for product in products %}
-            <li><a href="{% url 'store:product_detail' product.pk %}">{{ product.name}}</a>
+    {% load static %}
+    <ul>
+        {% for product in products %}
+        <li>
+            <h2>{{ product.name }}</h2>
+            <p>{{ product.description }}</p>
+            <p class="price">Цена: {{ product.price }}</p>
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" width="150">
+            <form action="{% url 'store:add_to_cart' product.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Добавить в корзину</button>
+            </form>
+        </li>
                 {% empty %}
             <li>Нет доступных товаров.</li>
             {% endfor %}
