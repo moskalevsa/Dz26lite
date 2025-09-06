@@ -6,6 +6,13 @@
         <h1>Выбор товаров</h1>
     </header>
 </section>
+<section>
+    {% if user.is_authenticated %}
+<p> {{ user.username }}!</p>
+{% else %}
+<p>Гость <a href="{% url 'users:login'%} ">Войти</a></p>
+{% endif %}
+</section>
 <section id="thought">
     <nav>
         <p><a href="{% url 'store:product_list' %}">Список товаров</a></p>

@@ -1,6 +1,12 @@
 {% extends "users/base.html" %}
 {% block content %}
 <section>
+    {% if user.is_authenticated %}
+    <p> {{ user.username }}!</p>
+    {% else %}
+    <p>Гость <a href="{% url 'users:login'%} ">Войти</a></p>
+    {% endif %}
+<section>
     <header>
         <h1>Магазин домашняя страница </h1>
     </header>

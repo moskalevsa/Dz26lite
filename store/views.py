@@ -6,8 +6,10 @@ from django.views.generic import ListView, CreateView, TemplateView, DetailView,
 from store.forms import ProductForm
 from django.urls import reverse_lazy
 
+
 class PruductMainView(TemplateView):
     template_name = "store/main.html"
+
 
 class ProductListView(ListView):
     model = Product
@@ -48,7 +50,7 @@ def add_to_cart(request, product_id):
         if not created:
             cart_item.quantity += 1
             cart_item.save()
-            return redirect('store:cart')  # Перенаправляем пользователя на страницу корзины
+    return redirect('store:cart')  # Перенаправляем пользователя на страницу корзины
     return HttpResponse("Invalid request", status=400)
 
 def clear_cart(request):

@@ -11,12 +11,6 @@ from django.urls import reverse_lazy
 class MainView(TemplateView):
     template_name = "users/main.html"
 
-class UserListView(ListView):
-    model = User
-    users = User.objects.all()
-    template_name = 'users/user_list.html'
-    context_object_name = 'users'
-
 
 class RegistrationView(CreateView):
     model = User

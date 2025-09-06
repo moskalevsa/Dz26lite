@@ -5,6 +5,13 @@
 <header>
     <h2>{{ product.name }}</h2>
 </header>
+<section>
+    {% if user.is_authenticated %}
+    <p> {{ user.username }}!</p>
+    {% else %}
+    <p>Гость <a href="{% url 'users:login'%} ">Войти</a></p>
+    {% endif %}
+    <section>
 <section id=proddet>
     {% load static %}
     <img src="{{ product.image.url }}" alt="{{ product.name }}" width="150">
@@ -17,8 +24,12 @@
         <button type="submit">Добавить в корзину</button>
     </form>
     <nav class="container">
+        {% if user.is_authenticated %}
         <p><a href="{% url 'store:update_product' product.pk %}">Редактировать</a></p>
         <p><a href="{% url 'store:delete_product' product.pk %}">Удалить</a></p>
+        {% else %}
+        <p>Пожалуйста, <a href="{% url 'users:login'%} ">Войдите пожалуйста</a>.</p>
+        {% endif %}
         <p><a href="{% url 'store:product_list' %}">Список товаров</a></p>
     </nav>
 </section>

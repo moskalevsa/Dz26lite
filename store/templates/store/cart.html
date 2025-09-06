@@ -5,32 +5,42 @@
 <body>
 <h1>Корзина</h1>
 <section>
-    <ul>
-        {% for item in cart_items %}
-        <li>
-            <h2>{{ item.product.name }}</h2>
-            <p>Количество: {{ item.quantity }}</p>
-            <p>Цена за единицу: {{ item.product.price }}</p>
-        </li>
-        {% empty %}
-        <li>Корзина пуста</li>
-        {% endfor %}
-    </ul>
-    <!-- Суммарная стоимость -->
-    <p class="total-price">Общая сумма: {{ total_price }}</p>
-</section>
+    {% if user.is_authenticated %}
+    <p> {{ user.username }}!</p>
+    {% else %}
+    <p>Гость <a href="{% url 'users:login'%} ">Войти</a></p>
+    {% endif %}
+    <section>
+        <section>
+            <ul>
+                {% for item in cart_items %}
+                <li>
+                    <h2>{{ item.product.name }}</h2>
+                    <p>Количество: {{ item.quantity }}</p>
+                    <p>Цена за единицу: {{ item.product.price }}</p>
+                </li>
+                {% empty %}
+                <li>Корзина пуста</li>
+                {% endfor %}
+            </ul>
+            <!-- Суммарная стоимость -->
+            <p class="total-price">Общая сумма: {{ total_price }}</p>
+        </section>
 
-<section>
-    <!-- Кнопка очистки корзины -->
-    <form class="total-price" action="{% url 'store:clear_cart' %}" method="post"
-          onsubmit="return confirm('Вы уверены, что хотите очистить корзину?');">
-        {% csrf_token %}
-        <button type="submit" class="reset_button">Очистить корзину</button>
-    </form>
-
-    <!-- Ссылка на каталог -->
-    <a href="{% url 'store:product_list' %}" class="total-price back_buy">Вернуться к покупкам</a>
-</section>
+        <section>
+            <!-- Кнопка очистки корзины -->
+            {% if user.is_authenticated %}
+            <form class="total-price" action="{% url 'store:clear_cart' %}" method="post"
+                  onsubmit="return confirm('Вы уверены, что хотите очистить корзину?');">
+                {% csrf_token %}
+                <button type="submit" class="reset_button">Очистить корзину</button>
+            </form>
+            {% else %}
+            <p>Гость <a href="{% url 'users:login'%} ">Войти</a></p>
+            {% endif %}
+            <!-- Ссылка на каталог -->
+            <a href="{% url 'store:product_list' %}" class="total-price back_buy">Вернуться к покупкам</a>
+        </section>
 </body>
 {% endblock %}
 

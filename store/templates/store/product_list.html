@@ -7,7 +7,18 @@
     </div>
 </header>
 <section>
+    {% if user.is_authenticated %}
+    <p> {{ user.username }}!</p>
+    {% else %}
+    <p>Гость <a href="{% url 'users:login'%} ">Войти</a></p>
+    {% endif %}
+    <section>
+<section>
+    {% if user.is_authenticated %}
     <p><a href="{% url 'store:create_product'%}">Добавить товар</a></p>
+    {% else %}
+    <p><a href="{% url 'users:login'%} ">Войдите чтобы добавить товар</a>.</p>
+    {% endif %}
 </section>
 <section id="products">
     {% load static %}
@@ -18,15 +29,20 @@
             <p>{{ product.description }}</p>
             <p class="price">Цена: {{ product.price }}</p>
             <img src="{{ product.image.url }}" alt="{{ product.name }}" width="150">
-            <form action="{% url 'store:add_to_cart' product.id %}" method="post">
+
+            <form action="{% url 'store:add_to_cart' product.pk %}" method="post">
                 {% csrf_token %}
+                {% if user.is_authenticated %}
                 <button type="submit">Добавить в корзину</button>
+                {% else %}
+                <p><a href="{% url 'users:login'%} ">Войдите пожалуйста</a>.</p>
+                {% endif %}
             </form>
         </li>
-                {% empty %}
-            <li>Нет доступных товаров.</li>
-            {% endfor %}
-        </ul>
+        {% empty %}
+        <li>Нет доступных товаров.</li>
+        {% endfor %}
+    </ul>
     </div>
 </section>
 <section>
